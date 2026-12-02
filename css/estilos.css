@@ -211,6 +211,14 @@
   }
 }
 @layer layout {
+  .pagina {
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+  }
+}
+@layer layout {
   .salto {
     position: absolute;
     inset-block-start: var(--espacio-s);

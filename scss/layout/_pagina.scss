@@ -1,0 +1,17 @@
+// ==================================================================
+// REJILLA DE PÁGINA
+// Estilos de la estructura principal y altura mínima de las páginas.
+// ==================================================================
+
+@use "../abstracts" as *;
+
+@layer layout {
+  // Estructura la página en tres filas y define la altura de la navegación inferior.
+  .pagina {
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+  }
+}
