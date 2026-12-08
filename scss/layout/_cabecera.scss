@@ -43,24 +43,53 @@
     text-decoration: none;
   }
 
-  // Lista del menú: organiza los enlaces en fila, sin viñetas ni relleno.
+  // Menú: queda fijo en la parte inferior de la pantalla en móvil.
+  .menu {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    min-block-size: var(--altura-menu);
+    background-color: var(--color-superficie);
+    border-block-start: 1px solid var(--color-borde);
+  }
+
+  // Lista del menú: distribuye los tres enlaces en columnas iguales.
   .menu__lista {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--espacio-s);
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
-  // Enlaces del menú: garantizan un área mínima de interacción táctil.
+  // Enlaces del menú: ocupan toda su celda y centran el texto.
   .menu__enlace {
     @include objetivo-tactil;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    text-align: center;
   }
 
   // Página actual: destaca el enlace mediante subrayado y negrita.
   .menu__enlace[aria-current="page"] {
     font-weight: 700;
     text-decoration: underline;
+  }
+
+  // Desde md, el menú vuelve a la cabecera y recupera su distribución en fila.
+  @include desde("md") {
+    .menu {
+      position: static;
+      border-block-start: none;
+    }
+
+    .menu__lista {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 }

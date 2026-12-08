@@ -13,5 +13,10 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-block-size: 100dvh;
+    padding-block-end: var(--altura-menu);
+
+    @include desde("md") {
+      padding-block-end: 0;
+    }
   }
 }
