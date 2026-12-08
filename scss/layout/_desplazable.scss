@@ -1,0 +1,10 @@
+// ==================================================================
+// CONTENEDOR DESPLAZABLE
+// Permite desplazar horizontalmente elementos que necesitan más ancho.
+// ==================================================================
+
+@layer layout {
+  .desplazable {
+    overflow-x: auto;
+  }
+}

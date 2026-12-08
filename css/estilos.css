@@ -225,6 +225,11 @@
   }
 }
 @layer layout {
+  .desplazable {
+    overflow-x: auto;
+  }
+}
+@layer layout {
   .salto {
     position: absolute;
     inset-block-start: var(--espacio-s);
@@ -306,6 +311,7 @@
   }
   .pie__datos {
     font-style: normal;
+    overflow-wrap: anywhere;
   }
   .pie__enlaces {
     display: flex;

@@ -21,9 +21,11 @@
     gap: var(--espacio-s);
   }
 
-  // Datos de contacto: elimina la cursiva predeterminada de address.
+  // Datos de contacto: elimina la cursiva predeterminada de address
+  // y permite partir direcciones de correo largas.
   .pie__datos {
     font-style: normal;
+    overflow-wrap: anywhere;
   }
 
   // Enlaces legales: los organiza en fila, sin viñetas ni relleno.
