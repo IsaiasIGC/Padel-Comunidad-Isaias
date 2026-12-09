@@ -24,17 +24,17 @@
     </div>
   </header>
 
-  <main id="contenido" class="contenedor">
-    <h1>Confirmar reserva</h1>
+  <main id="contenido" class="contenedor reserva">
+    <h1 class="reserva__titulo">Confirmar reserva</h1>
 
-    <form action="justificante.html" method="get">
+    <section class="reserva__resumen" aria-labelledby="resumen-turno">
+      <h2 id="resumen-turno">Resumen del turno</h2>
+      <p>Fecha: [Fecha seleccionada]</p>
+      <p>Hora: [Hora seleccionada]</p>
+      <p>Pista: Central</p>
+    </section>
 
-      <section aria-labelledby="resumen-turno">
-        <h2 id="resumen-turno">Resumen del turno</h2>
-        <p>Fecha: [Fecha seleccionada]</p>
-        <p>Hora: [Hora seleccionada]</p>
-        <p>Pista: Central</p>
-      </section>
+    <form class="reserva__formulario" action="justificante.html" method="get">
 
       <fieldset class="invitados">
         <legend>Número de invitados no residentes</legend>

@@ -1,0 +1,36 @@
+// ==================================================================
+// CONFIRMAR RESERVA
+// Distribución del resumen y del formulario según el dispositivo.
+// ==================================================================
+
+@use "../abstracts" as *;
+
+@layer layout {
+  .reserva {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-s);
+    align-content: start;
+
+    @include desde("lg") {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+
+      .reserva__titulo {
+        grid-column: 1 / -1;
+      }
+
+      .reserva__resumen {
+        grid-column: 2;
+        grid-row: 2;
+        position: sticky;
+        inset-block-start: var(--espacio-s);
+        align-self: start;
+      }
+
+      .reserva__formulario {
+        grid-column: 1;
+        grid-row: 2;
+      }
+    }
+  }
+}
