@@ -53,6 +53,23 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 3. Copia tamaños de texto, espaciados y radios **en px**: la plantilla los convierte a rem.
 4. No copies código de plugins de Figma: genera posiciones absolutas y medidas fijas.
 
+## Mediciones de `<main>`
+
+Se ha medido el porcentaje del área visible del elemento `<main>` respecto al área total del viewport en las páginas Turnos y Confirmar reserva.
+
+| Página | Viewport | Porcentaje | Captura |
+| --- | --- | ---: | --- |
+| Turnos | 390 × 844 | 73,2 % | [Ver captura](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 80,8 % | [Ver captura](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | 71,6 % | [Ver captura](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | 66,9 % | [Ver captura](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | 80,8 % | [Ver captura](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | 71,6 % | [Ver captura](docs/medidas/reserva-1440.png) |
+
+Todas las mediciones se encuentran dentro del rango establecido, entre el 50 % y el 85 % del área visible del viewport.
+
+**Nota sobre la navegación inferior en móvil:** Se ha comprobado el área de solapamiento de la barra de navegación fija con `<main>` a 390 × 844 px. En las dos páginas no existe solapamiento, por lo que los porcentajes reales se mantienen: Turnos, 73,2 %, y Confirmar reserva, 66,9 %.
+
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
