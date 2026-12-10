@@ -39,26 +39,28 @@
         </label>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="turnos">
         <legend>Selecciona un turno:</legend>
 
-        <label class="turno">
-          <input class="turno__control" type="radio" name="turno" value="0900" required>
-          <span class="turno__hora">09:00 - 10:15</span>
-          <span class="turno__estado">Disponible · Pista Central</span>
-        </label>
+        <div class="turnos__lista">
+          <label class="turno">
+            <input class="turno__control" type="radio" name="turno" value="0900" required>
+            <span class="turno__hora">09:00 - 10:15</span>
+            <span class="turno__estado">Disponible · Pista Central</span>
+          </label>
 
-        <label class="turno">
-          <input class="turno__control" type="radio" name="turno" value="1015" disabled>
-          <span class="turno__hora">10:15 - 11:30</span>
-          <span class="turno__estado">Ocupado</span>
-        </label>
+          <label class="turno">
+            <input class="turno__control" type="radio" name="turno" value="1015" disabled>
+            <span class="turno__hora">10:15 - 11:30</span>
+            <span class="turno__estado">Ocupado</span>
+          </label>
 
-        <label class="turno">
-          <input class="turno__control" type="radio" name="turno" value="1130">
-          <span class="turno__hora">11:30 - 12:45</span>
-          <span class="turno__estado">Disponible · Pista Central</span>
-        </label>
+          <label class="turno">
+            <input class="turno__control" type="radio" name="turno" value="1130">
+            <span class="turno__hora">11:30 - 12:45</span>
+            <span class="turno__estado">Disponible · Pista Central</span>
+          </label>
+        </div>
       </fieldset>
 
       <button class="boton" type="submit">Continuar</button>

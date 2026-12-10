@@ -1,0 +1,17 @@
+// ==================================================================
+// REJILLA DE TURNOS
+// Distribuye las tarjetas según el espacio disponible.
+// ==================================================================
+
+@layer layout {
+  .turnos__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--espacio-s);
+
+    // min(100%, 14rem) evita que el ancho mínimo de las tarjetas
+    // supere el espacio disponible. Si usamos solo 14rem, al ampliar
+    // el texto al 200 % las tarjetas podrían desbordar el contenedor
+    // y provocar desplazamiento horizontal.
+  }
+}

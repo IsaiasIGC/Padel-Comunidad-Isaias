@@ -1,0 +1,39 @@
+// ==============================================================
+// DISEÑO DE PÁGINAS DE LECTURA
+// Organiza el índice y el contenido según el espacio disponible.
+// ==============================================================
+
+@use "../abstracts" as *;
+
+@layer layout {
+  .lectura {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-s);
+
+    @include desde("lg") {
+      grid-template-columns: 14rem minmax(0, 1fr);
+
+      .lectura__titulo {
+        grid-column: 1 / -1;
+      }
+
+      .lectura__indice {
+        grid-column: 1;
+        grid-row: 2;
+        position: sticky;
+        inset-block-start: var(--espacio-s);
+        align-self: start;
+      }
+
+      .lectura__cuerpo {
+        grid-column: 2;
+        grid-row: 2;
+      }
+    }
+
+    @include desde("xl") {
+      grid-template-columns: 16rem minmax(0, 1fr);
+    }
+  }
+}
