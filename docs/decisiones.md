@@ -63,3 +63,23 @@
 
 **Decisión y motivo:**
 Se ha elegido la Ruta B, diseño directamente en VS Code, junto con Sass y CSS propio. Esta combinación permite trabajar con tokens centralizados, reutilizar componentes y controlar la cascada mediante `@layer`. Se descarta utilizar herramientas de diseño visual como Figma o Penpot y frameworks CSS, porque se ha optado por desarrollar y mantener el sistema de diseño directamente en código.
+
+## 6. Decisiones por dispositivo (RA1 · CE c · RA2 · CE i)
+
+**Menú de navegación:**
+
+En móvil, el menú se sitúa en la parte inferior mediante una barra fija para facilitar el acceso a las tres secciones principales y permitir su uso cómodo con el pulgar. En escritorio vuelve a la parte superior, integrado en la cabecera, porque existe espacio suficiente para mostrar los enlaces horizontalmente.
+
+Respecto al orden del foco, no creo que sea un problema, porque aunque el menú aparezca en la parte inferior de la pantalla, en el código HTML sigue estando colocado después de la marca de la comunidad. Por eso, al navegar con Tab, primero pasamos por la cabecera y después por los enlaces del menú. Considero que es correcto mantener este orden porque facilita la navegación con el teclado y no necesitamos cambiar la estructura del HTML.
+
+**Distribución de la reserva:**
+
+En móvil, el resumen de la reserva aparece encima del formulario para que el usuario pueda consultar primero los datos del turno y las condiciones del pago antes de completar la confirmación. En escritorio, el formulario ocupa la columna izquierda y el resumen se sitúa a la derecha, donde permanece visible mediante `position: sticky` mientras se rellena el formulario.
+
+**Rejilla de turnos:**
+
+La rejilla de turnos no necesita breakpoints porque utiliza CSS Grid con `auto-fill` y `minmax()`. De esta manera, las tarjetas se distribuyen automáticamente según el espacio disponible, pasando de una columna en pantallas estrechas a varias columnas en pantallas más anchas, sin necesidad de definir cambios específicos para cada dispositivo.
+
+**Alternativa descartada:**
+
+Se ha descartado utilizar un menú desplegable en móvil en lugar de la barra de navegación inferior. Aunque permitiría ahorrar espacio, obligaría al usuario a abrirlo para acceder a las secciones principales. La barra inferior mantiene los enlaces siempre visibles y facilita el acceso directo desde cualquier punto de la página.
