@@ -16,6 +16,8 @@
     --color-foco: light-dark(#00785b, #4bc6a5);
     --color-error: light-dark(#b32228, #ffb3ab);
     --color-error-tenue: light-dark(#ffece9, #4c0000);
+    --color-peligro: light-dark(#b32228, #ffb3ab);
+    --color-sobre-peligro: light-dark(#fff, #0f172a);
     --paso-menos-1: clamp(0.8333rem, 0.8111rem + 0.099vw, 0.9rem);
     --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);
     --paso-1: clamp(1.2rem, 1.1312rem + 0.306vw, 1.4063rem);
@@ -188,7 +190,8 @@
     margin-block-end: var(--espacio-3xs);
   }
   input:not(:where([type=radio], [type=checkbox])),
-  select {
+  select,
+  textarea {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
     inline-size: 100%;
@@ -197,6 +200,10 @@
     padding-inline: var(--espacio-2xs);
     background-color: var(--color-superficie);
     color: var(--color-texto);
+    font: inherit;
+  }
+  textarea {
+    resize: vertical;
   }
 }
 @layer layout {
@@ -515,6 +522,16 @@
     float: inline-start;
     margin-inline-end: var(--espacio-2xs);
     font-weight: 700;
+  }
+}
+@layer components {
+  .boton--peligro {
+    background-color: var(--color-peligro);
+    color: var(--color-sobre-peligro);
+  }
+  .boton--peligro:hover {
+    background-color: var(--color-peligro);
+    border-color: currentcolor;
   }
 }
 @layer utilities {

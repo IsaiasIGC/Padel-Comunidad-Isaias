@@ -134,5 +134,10 @@
     padding-inline: var(--espacio-2xs);
     background-color: var(--color-superficie);
     color: var(--color-texto);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
   }
 }

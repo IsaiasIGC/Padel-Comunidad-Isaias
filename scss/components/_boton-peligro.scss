@@ -1,0 +1,16 @@
+// =============================================================
+// COMPONENTE · BOTÓN PELIGRO (V4)
+// =============================================================
+@use "../abstracts" as *;
+
+@layer components {
+  .boton--peligro {
+    background-color: var(--color-peligro);
+    color: var(--color-sobre-peligro);
+
+    &:hover {
+      background-color: var(--color-peligro);
+      border-color: currentcolor;
+    }
+  }
+}

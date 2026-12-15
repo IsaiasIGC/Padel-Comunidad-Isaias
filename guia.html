@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guía de estilo · Comunidad de Propietarios Residencial Los Sauces</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
   <!--
     GUÍA DE ESTILO VIVA
@@ -33,127 +35,142 @@
     <!-- ===================================================== -->
     <section class="guia__seccion" aria-labelledby="color">
       <h2 id="color">Color</h2>
-      <p>Tokens semánticos: el nombre indica su función, no su tono. Los contrastes los verifica Sass al compilar; aquí se documentan.</p>
+      <p>Tokens semánticos: el nombre indica su función, no su tono. Los contrastes los verifica Sass al compilar; aquí
+        se documentan.</p>
 
       <div class="guia__desplazable" role="region" aria-label="Tabla de tokens de color" tabindex="0">
-      <table class="guia__tabla">
-        <thead>
-          <tr>
-            <th scope="col">Muestra</th>
-            <th scope="col">Token</th>
-            <th scope="col">Uso</th>
-            <th scope="col">Contraste claro</th>
-            <th scope="col">Contraste oscuro</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-fondo)"></span></td>
-            <td><code>--color-fondo</code></td>
-            <td>Fondo general de la página</td>
-            <td>17,06:1 con texto</td>
-            <td>17,06:1 con texto</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-superficie)"></span></td>
-            <td><code>--color-superficie</code></td>
-            <td>Tarjetas, formularios y superficies</td>
-            <td>17,85:1 con texto</td>
-            <td>13,98:1 con texto</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-texto)"></span></td>
-            <td><code>--color-texto</code></td>
-            <td>Texto principal</td>
-            <td>17,06:1 sobre fondo</td>
-            <td>17,06:1 sobre fondo</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-texto-suave)"></span></td>
-            <td><code>--color-texto-suave</code></td>
-            <td>Texto secundario y notas</td>
-            <td>4,76:1 sobre superficie</td>
-            <td>5,71:1 sobre superficie</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-borde)"></span></td>
-            <td><code>--color-borde</code></td>
-            <td>Separadores y bordes decorativos</td>
-            <td>No evaluado</td>
-            <td>No evaluado</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-borde-control)"></span></td>
-            <td><code>--color-borde-control</code></td>
-            <td>Bordes de campos y controles</td>
-            <td>4,76:1 sobre superficie</td>
-            <td>5,71:1 sobre superficie</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-acento)"></span></td>
-            <td><code>--color-acento</code></td>
-            <td>Botones principales, enlaces y selección</td>
-            <td>5,47:1 sobre superficie</td>
-            <td>6,91:1 sobre superficie</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-acento-hover)"></span></td>
-            <td><code>--color-acento-hover</code></td>
-            <td>Estado hover de botones</td>
-            <td>8,49:1 con sobre-acento</td>
-            <td>11,83:1 con sobre-acento</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-sobre-acento)"></span></td>
-            <td><code>--color-sobre-acento</code></td>
-            <td>Texto e iconos sobre botones de acento</td>
-            <td>5,47:1 sobre acento</td>
-            <td>8,43:1 sobre acento</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-acento-tenue)"></span></td>
-            <td><code>--color-acento-tenue</code></td>
-            <td>Fondos suaves de selección y destacados</td>
-            <td>4,90:1 con acento</td>
-            <td>7,19:1 con acento</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-exito)"></span></td>
-            <td><code>--color-exito</code></td>
-            <td>Mensajes y estados satisfactorios</td>
-            <td>5,21:1 sobre éxito tenue</td>
-            <td>9,94:1 sobre éxito tenue</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-exito-tenue)"></span></td>
-            <td><code>--color-exito-tenue</code></td>
-            <td>Fondo de mensajes de éxito</td>
-            <td>5,21:1 con éxito</td>
-            <td>9,94:1 con éxito</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-foco)"></span></td>
-            <td><code>--color-foco</code></td>
-            <td>Indicador de foco accesible</td>
-            <td>5,23:1 sobre fondo</td>
-            <td>8,43:1 sobre fondo</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-error)"></span></td>
-            <td><code>--color-error</code></td>
-            <td>Mensajes y errores de validación</td>
-            <td>5,80:1 sobre error tenue</td>
-            <td>9,40:1 sobre error tenue</td>
-          </tr>
-          <tr>
-            <td><span class="muestra" style="--muestra: var(--color-error-tenue)"></span></td>
-            <td><code>--color-error-tenue</code></td>
-            <td>Fondo de mensajes de error</td>
-            <td>5,80:1 con error</td>
-            <td>9,40:1 con error</td>
-          </tr>
-        </tbody>
-      </table>
+        <table class="guia__tabla">
+          <thead>
+            <tr>
+              <th scope="col">Muestra</th>
+              <th scope="col">Token</th>
+              <th scope="col">Uso</th>
+              <th scope="col">Contraste claro</th>
+              <th scope="col">Contraste oscuro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-fondo)"></span></td>
+              <td><code>--color-fondo</code></td>
+              <td>Fondo general de la página</td>
+              <td>17,06:1 con texto</td>
+              <td>17,06:1 con texto</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-superficie)"></span></td>
+              <td><code>--color-superficie</code></td>
+              <td>Tarjetas, formularios y superficies</td>
+              <td>17,85:1 con texto</td>
+              <td>13,98:1 con texto</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-texto)"></span></td>
+              <td><code>--color-texto</code></td>
+              <td>Texto principal</td>
+              <td>17,06:1 sobre fondo</td>
+              <td>17,06:1 sobre fondo</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-texto-suave)"></span></td>
+              <td><code>--color-texto-suave</code></td>
+              <td>Texto secundario y notas</td>
+              <td>4,76:1 sobre superficie</td>
+              <td>5,71:1 sobre superficie</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-borde)"></span></td>
+              <td><code>--color-borde</code></td>
+              <td>Separadores y bordes decorativos</td>
+              <td>No evaluado</td>
+              <td>No evaluado</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-borde-control)"></span></td>
+              <td><code>--color-borde-control</code></td>
+              <td>Bordes de campos y controles</td>
+              <td>4,76:1 sobre superficie</td>
+              <td>5,71:1 sobre superficie</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-acento)"></span></td>
+              <td><code>--color-acento</code></td>
+              <td>Botones principales, enlaces y selección</td>
+              <td>5,47:1 sobre superficie</td>
+              <td>6,91:1 sobre superficie</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-acento-hover)"></span></td>
+              <td><code>--color-acento-hover</code></td>
+              <td>Estado hover de botones</td>
+              <td>8,49:1 con sobre-acento</td>
+              <td>11,83:1 con sobre-acento</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-sobre-acento)"></span></td>
+              <td><code>--color-sobre-acento</code></td>
+              <td>Texto e iconos sobre botones de acento</td>
+              <td>5,47:1 sobre acento</td>
+              <td>8,43:1 sobre acento</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-acento-tenue)"></span></td>
+              <td><code>--color-acento-tenue</code></td>
+              <td>Fondos suaves de selección y destacados</td>
+              <td>4,90:1 con acento</td>
+              <td>7,19:1 con acento</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-exito)"></span></td>
+              <td><code>--color-exito</code></td>
+              <td>Mensajes y estados satisfactorios</td>
+              <td>5,21:1 sobre éxito tenue</td>
+              <td>9,94:1 sobre éxito tenue</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-exito-tenue)"></span></td>
+              <td><code>--color-exito-tenue</code></td>
+              <td>Fondo de mensajes de éxito</td>
+              <td>5,21:1 con éxito</td>
+              <td>9,94:1 con éxito</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-foco)"></span></td>
+              <td><code>--color-foco</code></td>
+              <td>Indicador de foco accesible</td>
+              <td>5,23:1 sobre fondo</td>
+              <td>8,43:1 sobre fondo</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-error)"></span></td>
+              <td><code>--color-error</code></td>
+              <td>Mensajes y errores de validación</td>
+              <td>5,80:1 sobre error tenue</td>
+              <td>9,40:1 sobre error tenue</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-error-tenue)"></span></td>
+              <td><code>--color-error-tenue</code></td>
+              <td>Fondo de mensajes de error</td>
+              <td>5,80:1 con error</td>
+              <td>9,40:1 con error</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-peligro)"></span></td>
+              <td><code>--color-peligro</code></td>
+              <td>Fondo del botón de acción destructiva</td>
+              <td>6,61:1 con sobre-peligro</td>
+              <td>10,45:1 con sobre-peligro</td>
+            </tr>
+            <tr>
+              <td><span class="muestra" style="--muestra: var(--color-sobre-peligro)"></span></td>
+              <td><code>--color-sobre-peligro</code></td>
+              <td>Texto e iconos sobre el botón de peligro</td>
+              <td>6,61:1 sobre peligro</td>
+              <td>10,45:1 sobre peligro</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -181,14 +198,22 @@
       <h2 id="espaciado">Espaciado</h2>
       <p>Múltiplos de 4 px. Ningún margen, relleno ni hueco usa un valor fuera de esta escala.</p>
 
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-3xs)"></span><code>--espacio-3xs</code> 4 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-2xs)"></span><code>--espacio-2xs</code> 8 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-xs)"></span><code>--espacio-xs</code> 12 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-s)"></span><code>--espacio-s</code> 16 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-m)"></span><code>--espacio-m</code> 24 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-l)"></span><code>--espacio-l</code> 32 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-xl)"></span><code>--espacio-xl</code> 48 px</div>
-      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-2xl)"></span><code>--espacio-2xl</code> 64 px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-3xs)"></span><code>--espacio-3xs</code>
+        4 px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-2xs)"></span><code>--espacio-2xs</code>
+        8 px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-xs)"></span><code>--espacio-xs</code> 12
+        px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-s)"></span><code>--espacio-s</code> 16
+        px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-m)"></span><code>--espacio-m</code> 24
+        px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-l)"></span><code>--espacio-l</code> 32
+        px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-xl)"></span><code>--espacio-xl</code> 48
+        px</div>
+      <div class="guia__fila"><span class="barra" style="--ancho: var(--espacio-2xl)"></span><code>--espacio-2xl</code>
+        64 px</div>
     </section>
 
     <!-- ===================================================== -->
@@ -196,14 +221,30 @@
       <h2 id="componentes">Componentes</h2>
 
       <h3>Botón</h3>
-      <p>Comprueba hover con el ratón y foco con la tecla Tab. En DevTools, el botón <code>:hov</code> fuerza cada estado.</p>
+      <p>Comprueba hover con el ratón y foco con la tecla Tab. En DevTools, el botón <code>:hov</code> fuerza cada
+        estado.</p>
       <div class="guia__fila">
         <button class="boton" type="button">Confirmar reserva</button>
         <button class="boton boton--secundario" type="button">Volver</button>
         <button class="boton" type="button" disabled>Desactivado</button>
       </div>
       <button class="boton boton--bloque" type="button">Ancho completo (móvil)</button>
+      <h3>Botón de peligro · V4</h3>
+      <p>
+        Variante para acciones destructivas, como borrar un formulario.
+        Comprueba el estado hover con el ratón y el foco visible utilizando
+        la tecla Tab. El segundo botón representa el estado deshabilitado.
+      </p>
 
+      <div class="guia__fila">
+        <button class="boton boton--peligro" type="button">
+          Borrar formulario
+        </button>
+
+        <button class="boton boton--peligro" type="button" disabled>
+          Borrar formulario · Desactivado
+        </button>
+      </div>
       <h3>Tarjeta de turno</h3>
       <fieldset class="guia__fila">
         <legend>Turnos del jueves 29 de octubre</legend>
@@ -268,4 +309,5 @@
     <p><small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small></p>
   </footer>
 </body>
+
 </html>
