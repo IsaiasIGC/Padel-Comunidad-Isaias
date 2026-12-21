@@ -40,3 +40,33 @@
     font-family: var(--fuente-mono);
   }
 }
+
+// ==================================================================
+// AVISO CONDICIONAL DE INVITADOS
+// Muestra el aviso y el importe según el número de invitados.
+// ==================================================================
+
+// Máximo de invitados de nuestra ficha de caso.
+$invitados-max: 2;
+
+@layer components {
+  // Sin invitados, no hay aviso. Solo dentro del formulario: en guia.html sigue visible.
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  // Oculta todos los importes inicialmente.
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  // Muestra únicamente el importe de la opción seleccionada.
+  @for $n from 1 through $invitados-max {
+    // El @for genera una regla CSS por cada número de invitados,
+    // asociando cada radio marcado con su correspondiente importe.
+    // Si el máximo cambia, solo hay que modificar $invitados-max.
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
+  }
+}

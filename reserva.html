@@ -42,17 +42,17 @@
 
         <div class="invitados__opciones">
           <label class="invitados__opcion">
-            <input class="invitados__control" type="radio" name="invitados" value="0" checked>
+            <input class="invitados__control" type="radio" id="invitados-0" name="invitados" value="0">
             <span class="invitados__valor">0</span>
           </label>
 
           <label class="invitados__opcion">
-            <input class="invitados__control" type="radio" name="invitados" value="1">
+            <input class="invitados__control" type="radio" id="invitados-1" name="invitados" value="1">
             <span class="invitados__valor">1</span>
           </label>
 
           <label class="invitados__opcion">
-            <input class="invitados__control" type="radio" name="invitados" value="2">
+            <input class="invitados__control" type="radio" id="invitados-2" name="invitados" value="2">
             <span class="invitados__valor">2</span>
           </label>
         </div>
@@ -61,10 +61,14 @@
       <section class="aviso" aria-labelledby="aviso-pago">
         <h2 class="aviso__titulo" id="aviso-pago">Pago mediante Bizum</h2>
 
-        <p class="aviso__importe">2,00 € por invitado no residente</p>
+        <p class="aviso__importe">
+          Importe:
+          <output class="aviso__total aviso__total--1" for="invitados-1">2,00 €</output>
+          <output class="aviso__total aviso__total--2" for="invitados-2">4,00 €</output>
+        </p>
 
         <p class="aviso__telefono">Teléfono Bizum: <strong>600 000 000</strong></p>
-
+      
         <p class="aviso__concepto">Concepto: <code>PADEL 4.ºB [día y mes]</code></p>
       </section>
 
