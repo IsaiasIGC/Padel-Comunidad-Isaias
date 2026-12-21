@@ -29,8 +29,11 @@
     <h1>Turnos disponibles</h1>
 
     <form action="reserva.html" method="get">
-      <label for="fecha">Selecciona una fecha:</label>
-      <input type="date" id="fecha" name="fecha" required>
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" required>
+        <p class="campo__error">⚠ Elige una fecha para ver los turnos.</p>
+      </div>
 
       <fieldset>
         <legend>Selecciona una pista:</legend>

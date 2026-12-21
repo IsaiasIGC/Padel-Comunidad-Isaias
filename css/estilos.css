@@ -131,10 +131,6 @@
   a:hover {
     text-decoration-thickness: 2px;
   }
-  :focus-visible {
-    outline: 3px solid var(--color-foco);
-    outline-offset: 2px;
-  }
   code {
     font-family: var(--fuente-mono);
     font-size: 0.9em;
@@ -204,6 +200,18 @@
   }
   textarea {
     resize: vertical;
+  }
+}
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :user-invalid {
+    border-color: var(--color-error);
   }
 }
 @layer layout {
@@ -429,7 +437,9 @@
     outline-offset: 2px;
   }
   .boton:disabled {
-    opacity: 0.5;
+    border-style: dashed;
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
     cursor: not-allowed;
   }
   .boton--bloque {
@@ -631,6 +641,10 @@
     margin-inline-end: var(--espacio-2xs);
     font-weight: 700;
   }
+  .selector-tema :where(label):has(:focus-visible) {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
 }
 @layer components {
   .boton--peligro {
@@ -640,6 +654,24 @@
   .boton--peligro:hover {
     background-color: var(--color-peligro);
     border-color: currentcolor;
+  }
+}
+@layer components {
+  .campo {
+    display: grid;
+    gap: var(--espacio-2xs);
+  }
+  .campo__error {
+    display: none;
+    color: var(--color-error);
+    font-size: var(--paso-menos-1);
+  }
+  .campo:has(:where(:user-invalid)) {
+    border-inline-start: 4px solid var(--color-error);
+    padding-inline-start: var(--espacio-2xs);
+  }
+  .campo:has(:where(:user-invalid)) .campo__error {
+    display: block;
   }
 }
 @layer utilities {

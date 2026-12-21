@@ -1,0 +1,23 @@
+// ==================================================================
+// ESTADOS DE LOS CONTROLES
+// Estilos comunes para foco, controles deshabilitados y campos inválidos.
+// ==================================================================
+@use "../abstracts" as *;
+
+@layer base {
+  // Muestra el indicador de foco cuando la navegación lo requiere.
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  // Indica que el control no está disponible.
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  // Señala los campos inválidos después de la interacción del usuario.
+  :user-invalid {
+    border-color: var(--color-error);
+  }
+}

@@ -93,5 +93,10 @@
       margin-inline-end: var(--espacio-2xs);
       font-weight: 700;
     }
+
+    // FOCO: muestra el indicador en la etiqueta al navegar con teclado.
+    :where(label):has(:focus-visible) {
+      @include foco-visible;
+    }
   }
 }

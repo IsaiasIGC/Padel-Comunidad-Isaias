@@ -31,7 +31,7 @@
       <label for="fecha">Fecha:</label>
       <input type="date" id="fecha" name="fecha" required>
 
-      <fieldset>
+      <fieldset class="campo">
         <legend>Tipo de incidencia:</legend>
         <label>
           <input type="radio" name="incidencia" value="pista" checked required>
@@ -49,6 +49,7 @@
           <input type="radio" name="incidencia" value="convivencia" required>
           Queja de convivencia
         </label>
+        <p class="campo__error">⚠ Elige el tipo de incidencia.</p>
       </fieldset>
 
       <fieldset>
@@ -58,25 +59,28 @@
         </label>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="campo">
         <legend>Descripción:</legend>
         <label for="descripcion">
           <textarea name="descripcion" id="descripcion" required></textarea>
         </label>
+        <p class="campo__error">⚠ Describe brevemente la incidencia.</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="campo">
         <legend>Correo:</legend>
         <label>
           <input type="email" name="email">
         </label>
+        <p class="campo__error">⚠ Introduce una dirección de correo electrónico válida.</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="campo">
         <label>
           <input type="checkbox" name="acepta-privacidad" required>
           Acepto la <a href="privacidad.html">política de privacidad</a>.
         </label>
+        <p class="campo__error">⚠ Debes aceptar la política de privacidad.</p>
       </fieldset>
 
       <button class="boton" type="submit">Enviar</button>

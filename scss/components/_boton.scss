@@ -39,8 +39,11 @@
       @include foco-visible;
     }
 
+    // Indica visualmente que el botón está deshabilitado.
     &:disabled {
-      opacity: 0.5;
+      border-style: dashed;
+      background-color: var(--color-superficie);
+      color: var(--color-texto-suave);
       cursor: not-allowed;
     }
 
