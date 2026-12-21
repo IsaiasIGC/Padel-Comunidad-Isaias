@@ -34,19 +34,19 @@
       <fieldset>
         <legend>Tipo de incidencia:</legend>
         <label>
-          <input type="radio" name="incidencia" value="" checked required>
+          <input type="radio" name="incidencia" value="pista" checked required>
           Estado de la pista
         </label>
         <label>
-          <input type="radio" name="incidencia" value="" required>
+          <input type="radio" name="incidencia" value="iluminacion" required>
           Iluminación o acceso
         </label>
         <label>
-          <input type="radio" name="incidencia" value="" required>
+          <input type="radio" name="incidencia" value="reserva" required>
           Reserva o pago
         </label>
         <label>
-          <input type="radio" name="incidencia" value="" required>
+          <input type="radio" name="incidencia" value="convivencia" required>
           Queja de convivencia
         </label>
       </fieldset>
@@ -54,14 +54,14 @@
       <fieldset>
         <legend>Pista afectada:</legend>
         <label>
-          <input type="text" name="incidencia" placeholder="ej. Pista central" required>
+          <input type="text" name="pista" placeholder="ej. Pista central" required>
         </label>
       </fieldset>
 
       <fieldset>
         <legend>Descripción:</legend>
         <label for="descripcion">
-          <textarea name="descripcion" id="descripcion"></textarea>
+          <textarea name="descripcion" id="descripcion" required></textarea>
         </label>
       </fieldset>
 
@@ -74,8 +74,8 @@
 
       <fieldset>
         <label>
-          <input type="checkbox" name="acepta-normas" required>
-          Acepto las <a href="privacidad.html">normas de privacidad</a>.
+          <input type="checkbox" name="acepta-privacidad" required>
+          Acepto la <a href="privacidad.html">política de privacidad</a>.
         </label>
       </fieldset>
 
