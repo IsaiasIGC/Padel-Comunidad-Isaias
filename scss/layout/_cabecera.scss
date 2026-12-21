@@ -53,10 +53,10 @@
     border-block-start: 1px solid var(--color-borde);
   }
 
-  // Lista del menú: distribuye los tres enlaces en columnas iguales.
+  // Lista del menú: distribuye los cuatro enlaces en columnas iguales.
   .menu__lista {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--espacio-s);
     padding: 0;
     margin: 0;
