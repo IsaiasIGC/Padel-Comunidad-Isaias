@@ -59,10 +59,10 @@ Se ha medido el porcentaje del área visible del elemento `<main>` respecto al �
 
 | Página | Viewport | Porcentaje | Captura |
 | --- | --- | ---: | --- |
-| Turnos | 390 × 844 | 73,2 % | [Ver captura](docs/medidas/index-390.png) |
+| Turnos | 390 × 844 | 74,1 % | [Ver captura](docs/medidas/index-390.png) |
 | Turnos | 768 × 1024 | 80,8 % | [Ver captura](docs/medidas/index-768.png) |
 | Turnos | 1440 × 900 | 71,6 % | [Ver captura](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | 66,9 % | [Ver captura](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 390 × 844 | 62,3 % | [Ver captura](docs/medidas/reserva-390.png) |
 | Confirmar reserva | 768 × 1024 | 80,8 % | [Ver captura](docs/medidas/reserva-768.png) |
 | Confirmar reserva | 1440 × 900 | 71,6 % | [Ver captura](docs/medidas/reserva-1440.png) |
 

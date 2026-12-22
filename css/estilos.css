@@ -643,22 +643,6 @@
     border-radius: var(--radio-control);
     background-color: var(--color-acento);
   }
-  .selector-tema {
-    display: flex;
-    gap: var(--espacio-s);
-    align-items: center;
-    border: 0;
-    padding: 0;
-  }
-  .selector-tema legend {
-    float: inline-start;
-    margin-inline-end: var(--espacio-2xs);
-    font-weight: 700;
-  }
-  .selector-tema :where(label):has(:focus-visible) {
-    outline: 3px solid var(--color-foco);
-    outline-offset: 2px;
-  }
 }
 @layer components {
   .boton--peligro {
@@ -686,6 +670,51 @@
   }
   .campo:has(:where(:user-invalid)) .campo__error {
     display: block;
+  }
+}
+@layer components {
+  .tema {
+    display: flex;
+    gap: var(--espacio-s);
+    align-items: center;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .tema__titulo {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tema__opcion {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-3xs);
+    padding-inline: var(--espacio-2xs);
+    margin: 0;
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--paso-menos-1);
+    cursor: pointer;
+  }
+  .tema__opcion:has(:checked) {
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+  }
+  .tema__opcion:has(:focus-visible) {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
   }
 }
 @layer utilities {
