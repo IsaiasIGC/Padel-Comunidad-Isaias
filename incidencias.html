@@ -42,8 +42,11 @@
   <main id="contenido" class="contenedor">
     <h1>Comunicar la incidencia</h1>
     <form action="incidencias.html" method="post">
-      <label for="fecha">Fecha:</label>
-      <input type="date" id="fecha" name="fecha" required>
+      <div class="campo">
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha" required>
+        <p class="campo__error">⚠ Selecciona la fecha de la incidencia.</p>
+      </div>
 
       <fieldset class="campo">
         <legend>Tipo de incidencia:</legend>
@@ -66,11 +69,12 @@
         <p class="campo__error">⚠ Elige el tipo de incidencia.</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="campo">
         <legend>Pista afectada:</legend>
         <label>
           <input type="text" name="pista" placeholder="ej. Pista central" required>
         </label>
+        <p class="campo__error">⚠ Indica la pista afectada.</p>
       </fieldset>
 
       <fieldset class="campo">
