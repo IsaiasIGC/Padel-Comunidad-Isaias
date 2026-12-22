@@ -54,6 +54,7 @@
               <th scope="col">Fecha</th>
               <th scope="col">Hora</th>
               <th scope="col">Pista</th>
+              <th scope="col">Ocupación</th>
               <th scope="col">Acción</th>
             </tr>
           </thead>
@@ -64,9 +65,13 @@
               <td>09:00 - 10:15</td>
               <td>Central</td>
               <td>
-                <button class="boton boton--secundario" type="button">
+                <span class="ocupacion" >3 de 4 plazas</span>
+              </td>
+              <td>
+                <button class="boton boton--secundario" type="button" disabled>
                   Cancelar
                 </button>
+                <small>Menos de 24 h</small>
               </td>
             </tr>
 
@@ -74,6 +79,9 @@
               <td>21/11/2026</td>
               <td>11:30 - 12:45</td>
               <td>Central</td>
+              <td>
+                <span class="ocupacion" style="--ocupacion: 50%">2 de 4 plazas</span>
+              </td>
               <td>
                 <button class="boton boton--secundario" type="button">
                   Cancelar
