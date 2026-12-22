@@ -229,6 +229,7 @@
   .pagina {
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     min-block-size: 100dvh;
     padding-block-end: var(--altura-menu);

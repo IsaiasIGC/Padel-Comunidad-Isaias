@@ -83,3 +83,21 @@ La rejilla de turnos no necesita breakpoints porque utiliza CSS Grid con `auto-f
 **Alternativa descartada:**
 
 Se ha descartado utilizar un menú desplegable en móvil en lugar de la barra de navegación inferior. Aunque permitiría ahorrar espacio, obligaría al usuario a abrirlo para acceder a las secciones principales. La barra inferior mantiene los enlaces siempre visibles y facilita el acceso directo desde cualquier punto de la página.
+
+## 7. Hojas alternativas
+
+**Tema claro, oscuro y sistema:**
+
+El tema solo cambia los tokens de color mediante variables CSS. De esta forma, no tenemos que repetir los estilos de los componentes para cada tema, ya que mantienen el mismo diseño y solo cambian los colores.
+
+**Cambio de página:**
+
+Al cambiar de página, el tema vuelve a Sistema porque cada HTML tiene el selector configurado con esa opción marcada por defecto. No hemos utilizado JavaScript para guardar la elección del usuario entre páginas.
+
+Esto afecta a la heurística de Nielsen de **consistencia y estándares**, porque el usuario puede elegir el tema oscuro y al entrar en otra página volver a encontrarse con el tema del sistema. También puede afectar al **control y libertad del usuario**, porque tiene que volver a seleccionar su tema.
+
+**Hoja de impresión:**
+
+Para la impresión hemos quitado el menú, el selector de tema, el enlace para saltar al contenido y los botones. También hemos eliminado los fondos de color de la cabecera y el pie.
+
+Estos elementos no son necesarios en papel y quitarlos permite ahorrar tinta y dejar el documento más limpio. Además, hemos cambiado los colores a blanco y negro para que el contenido se pueda leer correctamente.

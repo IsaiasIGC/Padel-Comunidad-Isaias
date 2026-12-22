@@ -257,3 +257,57 @@ Ambas reglas tienen la misma especificidad y pertenecen a la misma capa. Por tan
 **Conclusión:** cuando dos reglas tienen la misma prioridad y modifican la misma propiedad, decide el orden de aparición. Para que funcione correctamente, la regla que oculta todos los importes debe aparecer antes del bucle `@for`, que muestra el importe correspondiente a la opción seleccionada.
 
 Después del experimento, restauramos el orden original y comprobamos que el importe de 4,00 € volvía a mostrarse correctamente.
+
+### Conflicto n.º 3 · Tema oscuro frente a impresión
+
+Al seleccionar el tema oscuro, se enfrentan dos reglas que modifican la propiedad `color-scheme`: la del tema oscuro y la de la hoja de impresión.
+
+**Regla del tema oscuro (en `scss/tokens/_index.scss`):**
+
+```scss
+:where(:root:has([name="tema"][value="oscuro"]:checked)) {
+  color-scheme: dark;
+}
+```
+
+- Especificidad: **(0,0,0)**, porque `:where()` anula la especificidad de todo su contenido.
+- Capa: `tokens`.
+
+**Regla de impresión (en `scss/themes/_impresion.scss`):**
+
+```scss
+@layer impresion {
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+  }
+}
+```
+
+- Especificidad: **(0,1,0)**, por el selector `:root`.
+- Capa: `impresion`.
+
+Al imprimir con el tema oscuro seleccionado, el papel aparece en claro porque la capa `impresion` tiene prioridad sobre la capa `tokens`. Esto se debe al orden establecido en `scss/_capas.scss`:
+
+```scss
+@layer reset, tokens, base, layout, components, impresion, utilities;
+```
+
+Aunque el selector de impresión tiene también mayor especificidad, el factor determinante es que `impresion` aparece después de `tokens`.
+
+Además, la hoja de impresión sustituye los valores de los tokens de color por los definidos en el mapa `$impresion`, utilizando blanco y negro para el papel.
+
+**Conclusión:** las capas permiten que los estilos de impresión prevalezcan sobre los temas de pantalla sin necesidad de aumentar la especificidad ni utilizar `!important`. Así, el documento se imprime con fondo blanco y texto negro independientemente del tema seleccionado.
+
+## Estilos en línea
+
+El único `style` del proyecto se utiliza en las barras de ocupación de `mis-turnos.html`:
+
+```html
+<span class="ocupacion" style="--ocupacion: 75%">3 de 4 plazas</span>
+```
+
+Se utiliza para indicar el porcentaje de ocupación de cada reserva, ya que puede cambiar de una fila a otra. El diseño de la barra se controla desde el archivo `_ocupacion.scss`.
+
+No sería buena idea poner directamente `width` y `background` en el HTML, porque estaríamos mezclando los datos con los estilos. Es mejor mantener el diseño en los archivos SCSS para poder modificarlo y reutilizarlo más fácilmente.
