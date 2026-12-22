@@ -73,3 +73,187 @@ Todas las mediciones se encuentran dentro del rango establecido, entre el 50 % y
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+## Conflictos de cascada y especificidad CSS
+
+### Conflicto n.º 1 · Ejemplo de prioridad entre capas: layout frente a base
+
+Para analizar la prioridad de las capas, planteamos un conflicto entre dos reglas que modifican la propiedad `padding-block` del elemento `main`.
+
+**Regla de base (existente en `scss/base/_elementos.scss`):**
+
+```scss
+@layer base {
+  main {
+    padding-block: var(--espacio-l);
+  }
+}
+```
+
+Especificidad: **(0,0,1)**.
+
+**Regla de layout (hipotética):**
+
+```scss
+@layer layout {
+  main {
+    padding-block: var(--espacio-s);
+  }
+}
+```
+
+Especificidad: **(0,0,1)**.
+
+Ambos selectores tienen la misma especificidad. Sin embargo, gana la regla de `layout`, porque la capa `layout` aparece después de `base` en la declaración de `scss/_capas.scss`:
+
+```scss
+@layer reset, tokens, base, layout, components, utilities;
+```
+
+Por tanto, el valor aplicado sería `var(--espacio-s)`.
+
+**Conclusión:** cuando dos reglas pertenecen a capas diferentes, la prioridad de las capas se resuelve antes que la especificidad. En este caso, `layout` prevalece sobre `base`.
+
+
+### Conflicto n.º 2 · Módulo condicional de invitados
+
+En el módulo condicional de invitados se enfrentan dos reglas que modifican la propiedad `display` del aviso de pago.
+
+**Regla general del componente (en `scss/components/_aviso.scss`):**
+
+```scss
+.aviso {
+  display: grid;
+}
+```
+
+Especificidad: **(0,1,0)**.
+
+Capa: `components`.
+
+**Regla condicional (en `scss/components/_aviso.scss`):**
+
+```scss
+.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+  display: none;
+}
+```
+
+Especificidad: **(0,2,0)**.
+
+Capa: `components`.
+
+Gana la regla condicional porque ambas pertenecen a la misma capa y su especificidad es mayor. Por tanto, cuando se selecciona la opción de cero invitados, el aviso queda oculto.
+
+**Conclusión:** al pertenecer a la misma capa, la especificidad determina qué regla prevalece.
+
+#### Cálculo de especificidad
+
+A continuación se calcula la especificidad de dos selectores que realizan la misma función, pero tienen una especificidad diferente.
+
+**Primer selector:**
+
+```scss
+.reserva__formulario:has([name="invitados"][value="0"]:checked) .aviso
+```
+
+Desglose:
+- `.reserva__formulario`: (0,1,0), por ser una clase.
+- `:has(...)`: (0,3,0), por los selectores `[name="invitados"]`, `[value="0"]` y `:checked`.
+- `.aviso`: (0,1,0), por ser una clase.
+
+**Especificidad total: (0,5,0).**
+
+**Segundo selector:**
+
+```scss
+.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso
+```
+
+Desglose:
+- `.reserva__formulario`: (0,1,0), por ser una clase.
+- `:has(:where(...))`: (0,0,0), porque `:where()` siempre aporta especificidad cero.
+- `.aviso`: (0,1,0), por ser una clase.
+
+**Especificidad total: (0,2,0).**
+
+**Conclusión:** Stylelint rechazaría el primer selector porque su especificidad (0,5,0) supera el máximo permitido por la configuración del proyecto (0,2,0). El segundo selector sí cumple el límite gracias a `:where()`.
+
+
+#### Experimento 1 · Prioridad de las capas
+
+Para comprobar la prioridad de las capas, movimos temporalmente la regla condicional que oculta el aviso desde `components` hasta `layout`.
+
+Las dos reglas enfrentadas fueron:
+
+**Regla general del componente:**
+
+```scss
+.aviso {
+  display: grid;
+}
+```
+
+- Especificidad: **(0,1,0)**.
+- Capa: `components`.
+
+**Regla condicional:**
+
+```scss
+.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+  display: none;
+}
+```
+
+- Especificidad: **(0,2,0)**.
+- Capa: `layout` (durante el experimento).
+
+Al seleccionar la opción de cero invitados, el aviso siguió visible, aunque la regla condicional tenía mayor especificidad.
+
+Esto ocurre porque el orden de las capas se resuelve antes que la especificidad. En `scss/_capas.scss` se establece el siguiente orden:
+
+```scss
+@layer reset, tokens, base, layout, components, utilities;
+```
+
+Por tanto, `components` tiene prioridad sobre `layout` y prevalece la declaración `display: grid` de `.aviso`.
+
+**Conclusión:** cuando dos declaraciones normales pertenecen a capas diferentes, prevalece la capa que aparece más adelante en el orden establecido, independientemente de la especificidad de sus selectores.
+
+Después del experimento, devolvimos la regla condicional a su capa original, `components`, para recuperar el funcionamiento del módulo.
+
+#### Experimento 2 · Prioridad por orden de aparición
+
+Para comprobar cómo influye el orden de las reglas, colocamos temporalmente el bucle `@for` antes de la regla que oculta todos los importes.
+
+Las dos reglas enfrentadas fueron:
+
+**Regla que muestra el importe seleccionado:**
+
+```scss
+.reserva__formulario:has(:where([name="invitados"][value="2"]:checked)) .aviso__total--2 {
+  display: inline;
+}
+```
+
+- Especificidad: **(0,2,0)**.
+- Capa: `components`.
+
+**Regla que oculta todos los importes:**
+
+```scss
+.reserva__formulario .aviso__total {
+  display: none;
+}
+```
+
+- Especificidad: **(0,2,0)**.
+- Capa: `components`.
+
+Al seleccionar dos invitados, el importe de 4,00 € no aparecía porque la regla que lo ocultaba estaba situada después del bucle `@for`.
+
+Ambas reglas tienen la misma especificidad y pertenecen a la misma capa. Por tanto, prevalece la que aparece más tarde en la hoja de estilos.
+
+**Conclusión:** cuando dos reglas tienen la misma prioridad y modifican la misma propiedad, decide el orden de aparición. Para que funcione correctamente, la regla que oculta todos los importes debe aparecer antes del bucle `@for`, que muestra el importe correspondiente a la opción seleccionada.
+
+Después del experimento, restauramos el orden original y comprobamos que el importe de 4,00 € volvía a mostrarse correctamente.

@@ -569,10 +569,10 @@
   }
 }
 @layer components {
-  .reserva__formulario:has(:where([name=invitados][value="0"]:checked)) .aviso {
+  .reserva__formulario .aviso__total {
     display: none;
   }
-  .reserva__formulario .aviso__total {
+  .reserva__formulario:has(:where([name=invitados][value="0"]:checked)) .aviso {
     display: none;
   }
   .reserva__formulario:has(:where([name=invitados][value="1"]:checked)) .aviso__total--1 {

@@ -50,13 +50,13 @@
 $invitados-max: 2;
 
 @layer components {
-  // Sin invitados, no hay aviso. Solo dentro del formulario: en guia.html sigue visible.
-  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+  // Oculta todos los importes inicialmente.
+  .reserva__formulario .aviso__total {
     display: none;
   }
 
-  // Oculta todos los importes inicialmente.
-  .reserva__formulario .aviso__total {
+  // Sin invitados, no hay aviso. Solo dentro del formulario: en guia.html sigue visible.
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
     display: none;
   }
 
