@@ -1,0 +1,63 @@
+// =======================================================
+// IMPRESIÓN
+// Configura la presentación de las páginas al imprimir.
+// =======================================================
+@use "../abstracts" as *;
+
+@page {
+  size: a4;
+  margin: 15mm;
+}
+
+@layer impresion {
+  @media print {
+    // Colores de impresión: sustituye los tokens de pantalla por valores en blanco y negro.
+    :root {
+      color-scheme: light;
+
+      @each $nombre, $valor in $impresion {
+        --color-#{$nombre}: #{$valor};
+      }
+    }
+
+    // Página: elimina la rejilla y el espacio reservado para la navegación inferior.
+    .pagina {
+      display: block;
+      min-block-size: auto;
+      padding-block-end: 0;
+    }
+
+    // Elementos interactivos y de navegación: evita que aparezcan en el papel.
+    .salto,
+    .menu,
+    .tema,
+    .pie__enlaces,
+    .boton {
+      display: none;
+    }
+
+    // Cabecera y pie: elimina los fondos para ahorrar tinta.
+    .cabecera,
+    .pie {
+      background: none;
+    }
+
+    // Enlaces: utiliza el color del texto para evitar el azul predeterminado del navegador.
+    a {
+      color: inherit;
+    }
+
+    // Direcciones de los enlaces: muestra la URL junto al texto para poder consultarla en papel.
+    a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+    }
+
+    // Contenido: evita que estos elementos se dividan entre dos páginas.
+    dl,
+    table,
+    .aviso {
+      break-inside: avoid;
+    }
+  }
+}
